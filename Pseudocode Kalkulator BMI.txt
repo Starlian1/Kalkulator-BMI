@@ -1,0 +1,88 @@
+program KalkulatorBMI
+kamus
+    berat, tinggiCm, tinggiM, bmi : real
+    bAwal, bAkhir, tAwal, tAkhir, b, t, menu, i : integer
+    kategori : string
+    ulang : char
+
+algoritma
+    ulang ← 'Y'
+
+    { While-Loop utama untuk mengulang program sesuai keinginan pengguna }
+    while (ulang == 'Y' or ulang == 'y') do
+
+        { For-Loop untuk mencetak garis pemisah header sepanjang 35 karakter }
+        for i ← 1 to 35 do
+            output("=")
+        endfor
+        output(NEWLINE)
+        output("=== KALKULATOR BMI & KATEGORI ===")
+        output("1. Hitung BMI Individu")
+        output("2. Tampilkan Tabel Simulasi BMI")
+        output("Pilih menu (1/2): ")
+        input(menu)
+
+        { Struktur Kontrol Percabangan untuk pemilihan menu & validasi input }
+        if (menu == 1) then
+            output("Masukkan berat badan (kg): ")
+            input(berat)
+            output("Masukkan tinggi badan (cm): ")
+            input(tinggiCm)
+
+            { Validasi input berat dan tinggi tidak boleh nol atau negatif }
+            if (berat <= 0 or tinggiCm <= 0) then
+                output("Error: Berat dan tinggi badan harus lebih dari 0!")
+            else
+                { Konversi cm ke meter dan hitung BMI }
+                tinggiM ← tinggiCm / 100.0
+                bmi ← berat / (tinggiM * tinggiM)
+
+                { Percabangan ELSE-IF untuk menentukan kategori BMI }
+                if (bmi < 18.5) then
+                    kategori ← "Underweight"
+                else if (bmi >= 18.5 and bmi < 25.0) then
+                    kategori ← "Normal"
+                else if (bmi >= 25.0 and bmi < 30.0) then
+                    kategori ← "Overweight"
+                else
+                    kategori ← "Obesitas"
+                endif
+
+                output("Nilai BMI Anda : ", bmi)
+                output("Kategori BMI   : ", kategori)
+            endif
+
+        else if (menu == 2) then
+            output("Masukkan rentang berat awal dan akhir (kg): ")
+            input(bAwal, bAkhir)
+            output("Masukkan rentang tinggi awal dan akhir (cm): ")
+            input(tAwal, tAkhir)
+
+            { Validasi rentang input tabel }
+            if (bAwal <= 0 or tAwal <= 0 or bAwal > bAkhir or tAwal > tAkhir) then
+                output("Error: Rentang berat atau tinggi tidak valid!")
+            else
+                output("Tabel Simulasi BMI (kenaikan tiap 5 satuan):")
+                { Nested Loop: Outer loop untuk berat (b), Inner loop untuk tinggi (t) }
+                for b ← bAwal to bAkhir step 5 do
+                    for t ← tAwal to tAkhir step 5 do
+                        tinggiM ← t / 100.0
+                        bmi ← b / (tinggiM * tinggiM)
+                        output("[", b, "kg/", t, "cm: ", bmi, "] ")
+                    endfor
+                    output(NEWLINE)
+                endfor
+            endif
+
+        else
+            { Validasi jika pilihan menu salah }
+            output("Error: Pilihan menu tidak valid!")
+        endif
+
+        output(NEWLINE)
+        output("Apakah ingin menghitung lagi? (Y/T): ")
+        input(ulang)
+    endwhile
+
+    output("Program selesai. Tetap jaga kesehatan!")
+endprogram
